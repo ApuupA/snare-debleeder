@@ -1,0 +1,60 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Attach the Windows VST3 to this existing release tag (e.g. v1.0.0); leave empty to skip'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  windows-vst3:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Configure
+        run: cmake -S . -B build -A x64 -DDEBLEEDER_COPY_PLUGIN=OFF
+
+      - name: Build VST3 and host test
+        run: cmake --build build --config Release --target SnareDebleeder_VST3 HostTest --parallel
+
+      - name: Host test (loads the built VST3)
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Recurse build/HostTest_artefacts -Filter HostTest.exe | Select-Object -First 1
+          & $exe.FullName "build/SnareDebleeder_artefacts/Release/VST3/Snare Debleeder.vst3"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package
+        id: pkg
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path CMakeLists.txt -Pattern 'project\(SNARE_DEBLEEDER VERSION ([0-9.]+)').Matches[0].Groups[1].Value
+          $zip = "SnareDebleeder-v$version-Windows-VST3.zip"
+          Compress-Archive -Path "build/SnareDebleeder_artefacts/Release/VST3/Snare Debleeder.vst3" -DestinationPath $zip
+          "zip=$zip" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.pkg.outputs.zip }}
+          path: |
+            ${{ steps.pkg.outputs.zip }}
+            Renders/SnareDebleeder_UI.png
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.release_tag != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag != '' && inputs.release_tag || github.ref_name }}
+        run: gh release upload $env:TAG "${{ steps.pkg.outputs.zip }}" --clobber

@@ -4,11 +4,20 @@
 
 namespace
 {
+// Futura / Copperplate ship with macOS only; use Windows system fonts there.
+#if JUCE_WINDOWS
+constexpr const char* bodyFace = "Segoe UI";
+constexpr const char* titleFace = "Segoe UI Black";
+#else
+constexpr const char* bodyFace = "Futura";
+constexpr const char* titleFace = "Copperplate";
+#endif
+
 juce::Font font (float h, bool bold = false)
 {
-    return juce::Font (juce::FontOptions ("Futura", h, bold ? juce::Font::bold : juce::Font::plain));
+    return juce::Font (juce::FontOptions (bodyFace, h, bold ? juce::Font::bold : juce::Font::plain));
 }
-juce::Font titleFont (float h) { return juce::Font (juce::FontOptions ("Copperplate", h, juce::Font::bold)); }
+juce::Font titleFont (float h) { return juce::Font (juce::FontOptions (titleFace, h, juce::Font::bold)); }
 }
 
 // ---------------------------------------------------------------- look and feel

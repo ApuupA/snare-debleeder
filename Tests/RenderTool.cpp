@@ -1,5 +1,6 @@
 // RenderTool in.wav out.wav amount(0..1)
 // Runs debleed::Debleeder over a file in 512-sample blocks, removes the latency, writes 32-bit float.
+#include <cstdlib>
 #include <juce_audio_formats/juce_audio_formats.h>
 #include "DebleederDSP.h"
 
