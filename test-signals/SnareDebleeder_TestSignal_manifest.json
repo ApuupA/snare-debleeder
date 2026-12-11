@@ -1,0 +1,433 @@
+{
+  "sample_rate": 48000,
+  "format": "mono float32",
+  "seed": 12345,
+  "sections": [
+    {
+      "name": "A_sine4k_up",
+      "description": "4 kHz sine, peak level stepping UP in 6 dB steps, 1.5 s each (static curve, high band only)",
+      "start": 48000,
+      "length": 864000,
+      "steps": [
+        {
+          "level_db": -72,
+          "start": 48000,
+          "length": 72000
+        },
+        {
+          "level_db": -66,
+          "start": 120000,
+          "length": 72000
+        },
+        {
+          "level_db": -60,
+          "start": 192000,
+          "length": 72000
+        },
+        {
+          "level_db": -54,
+          "start": 264000,
+          "length": 72000
+        },
+        {
+          "level_db": -48,
+          "start": 336000,
+          "length": 72000
+        },
+        {
+          "level_db": -42,
+          "start": 408000,
+          "length": 72000
+        },
+        {
+          "level_db": -36,
+          "start": 480000,
+          "length": 72000
+        },
+        {
+          "level_db": -30,
+          "start": 552000,
+          "length": 72000
+        },
+        {
+          "level_db": -24,
+          "start": 624000,
+          "length": 72000
+        },
+        {
+          "level_db": -18,
+          "start": 696000,
+          "length": 72000
+        },
+        {
+          "level_db": -12,
+          "start": 768000,
+          "length": 72000
+        },
+        {
+          "level_db": -6,
+          "start": 840000,
+          "length": 72000
+        }
+      ]
+    },
+    {
+      "name": "B_sine4k_down",
+      "description": "4 kHz sine, peak level stepping DOWN in 6 dB steps, 1.5 s each (hysteresis / release check)",
+      "start": 960000,
+      "length": 864000,
+      "steps": [
+        {
+          "level_db": -6,
+          "start": 960000,
+          "length": 72000
+        },
+        {
+          "level_db": -12,
+          "start": 1032000,
+          "length": 72000
+        },
+        {
+          "level_db": -18,
+          "start": 1104000,
+          "length": 72000
+        },
+        {
+          "level_db": -24,
+          "start": 1176000,
+          "length": 72000
+        },
+        {
+          "level_db": -30,
+          "start": 1248000,
+          "length": 72000
+        },
+        {
+          "level_db": -36,
+          "start": 1320000,
+          "length": 72000
+        },
+        {
+          "level_db": -42,
+          "start": 1392000,
+          "length": 72000
+        },
+        {
+          "level_db": -48,
+          "start": 1464000,
+          "length": 72000
+        },
+        {
+          "level_db": -54,
+          "start": 1536000,
+          "length": 72000
+        },
+        {
+          "level_db": -60,
+          "start": 1608000,
+          "length": 72000
+        },
+        {
+          "level_db": -66,
+          "start": 1680000,
+          "length": 72000
+        },
+        {
+          "level_db": -72,
+          "start": 1752000,
+          "length": 72000
+        }
+      ]
+    },
+    {
+      "name": "C_pink_up",
+      "description": "Pink noise, RMS level stepping UP in 6 dB steps, 1.5 s each (static curve, broadband)",
+      "start": 1872000,
+      "length": 720000,
+      "steps": [
+        {
+          "level_db": -72,
+          "start": 1872000,
+          "length": 72000
+        },
+        {
+          "level_db": -66,
+          "start": 1944000,
+          "length": 72000
+        },
+        {
+          "level_db": -60,
+          "start": 2016000,
+          "length": 72000
+        },
+        {
+          "level_db": -54,
+          "start": 2088000,
+          "length": 72000
+        },
+        {
+          "level_db": -48,
+          "start": 2160000,
+          "length": 72000
+        },
+        {
+          "level_db": -42,
+          "start": 2232000,
+          "length": 72000
+        },
+        {
+          "level_db": -36,
+          "start": 2304000,
+          "length": 72000
+        },
+        {
+          "level_db": -30,
+          "start": 2376000,
+          "length": 72000
+        },
+        {
+          "level_db": -24,
+          "start": 2448000,
+          "length": 72000
+        },
+        {
+          "level_db": -18,
+          "start": 2520000,
+          "length": 72000
+        }
+      ]
+    },
+    {
+      "name": "D_pink_down",
+      "description": "Pink noise, RMS level stepping DOWN in 6 dB steps, 1.5 s each",
+      "start": 2640000,
+      "length": 720000,
+      "steps": [
+        {
+          "level_db": -18,
+          "start": 2640000,
+          "length": 72000
+        },
+        {
+          "level_db": -24,
+          "start": 2712000,
+          "length": 72000
+        },
+        {
+          "level_db": -30,
+          "start": 2784000,
+          "length": 72000
+        },
+        {
+          "level_db": -36,
+          "start": 2856000,
+          "length": 72000
+        },
+        {
+          "level_db": -42,
+          "start": 2928000,
+          "length": 72000
+        },
+        {
+          "level_db": -48,
+          "start": 3000000,
+          "length": 72000
+        },
+        {
+          "level_db": -54,
+          "start": 3072000,
+          "length": 72000
+        },
+        {
+          "level_db": -60,
+          "start": 3144000,
+          "length": 72000
+        },
+        {
+          "level_db": -66,
+          "start": 3216000,
+          "length": 72000
+        },
+        {
+          "level_db": -72,
+          "start": 3288000,
+          "length": 72000
+        }
+      ]
+    },
+    {
+      "name": "E_timing_4k",
+      "description": "4 kHz tone: 2 s quiet / 0.5 s loud jumps (attack and release times)",
+      "start": 3408000,
+      "length": 1008000,
+      "steps": [
+        {
+          "level_db": -40,
+          "start": 3408000,
+          "length": 96000
+        },
+        {
+          "level_db": -10,
+          "start": 3504000,
+          "length": 24000
+        },
+        {
+          "level_db": -40,
+          "start": 3528000,
+          "length": 96000
+        },
+        {
+          "level_db": -10,
+          "start": 3624000,
+          "length": 24000
+        },
+        {
+          "level_db": -40,
+          "start": 3648000,
+          "length": 96000
+        },
+        {
+          "level_db": -60,
+          "start": 3744000,
+          "length": 96000
+        },
+        {
+          "level_db": -10,
+          "start": 3840000,
+          "length": 24000
+        },
+        {
+          "level_db": -60,
+          "start": 3864000,
+          "length": 96000
+        },
+        {
+          "level_db": -10,
+          "start": 3960000,
+          "length": 24000
+        },
+        {
+          "level_db": -60,
+          "start": 3984000,
+          "length": 96000
+        },
+        {
+          "level_db": -40,
+          "start": 4080000,
+          "length": 96000
+        },
+        {
+          "level_db": -3,
+          "start": 4176000,
+          "length": 24000
+        },
+        {
+          "level_db": -40,
+          "start": 4200000,
+          "length": 96000
+        },
+        {
+          "level_db": -3,
+          "start": 4296000,
+          "length": 24000
+        },
+        {
+          "level_db": -40,
+          "start": 4320000,
+          "length": 96000
+        }
+      ]
+    },
+    {
+      "name": "F_snare_over_wash",
+      "description": "Synthetic snare hits (peak dBFS per step) over constant HP-noise 'cymbal' wash at -40.0 dBFS RMS",
+      "start": 4464000,
+      "length": 528000,
+      "steps": [
+        {
+          "level_db": -30,
+          "start": 4476000,
+          "length": 19200
+        },
+        {
+          "level_db": -24,
+          "start": 4524000,
+          "length": 19200
+        },
+        {
+          "level_db": -18,
+          "start": 4572000,
+          "length": 19200
+        },
+        {
+          "level_db": -12,
+          "start": 4620000,
+          "length": 19200
+        },
+        {
+          "level_db": -6,
+          "start": 4668000,
+          "length": 19200
+        },
+        {
+          "level_db": -3,
+          "start": 4716000,
+          "length": 19200
+        },
+        {
+          "level_db": -6,
+          "start": 4764000,
+          "length": 19200
+        },
+        {
+          "level_db": -12,
+          "start": 4812000,
+          "length": 19200
+        },
+        {
+          "level_db": -18,
+          "start": 4860000,
+          "length": 19200
+        },
+        {
+          "level_db": -24,
+          "start": 4908000,
+          "length": 19200
+        },
+        {
+          "level_db": -30,
+          "start": 4956000,
+          "length": 19200
+        }
+      ]
+    },
+    {
+      "name": "G_sweep_quiet",
+      "description": "Log sine sweep 20 Hz - 20 kHz, 10 s, -40 dBFS peak (crossover shape)",
+      "start": 5040000,
+      "length": 480000,
+      "steps": [
+        {
+          "level_db": -40,
+          "start": 5040000,
+          "length": 480000
+        }
+      ]
+    },
+    {
+      "name": "H_sweep_loud",
+      "description": "Log sine sweep 20 Hz - 20 kHz, 10 s, -6 dBFS peak (crossover shape)",
+      "start": 5568000,
+      "length": 480000,
+      "steps": [
+        {
+          "level_db": -6,
+          "start": 5568000,
+          "length": 480000
+        }
+      ]
+    }
+  ],
+  "total_samples": 6096000,
+  "total_seconds": 127.0
+}

@@ -1,0 +1,20 @@
+# build output
+build/
+Renders/*
+!Renders/SnareDebleeder_UI.png
+
+# audio: large, regenerable or private recordings
+*.wav
+analysis/*.npy
+
+# local build helpers / caches
+tools/envfast.dylib
+__pycache__/
+.DS_Store
+
+# Pro Tools session + caches (local working files)
+session/
+cb_test/
+*.ptx
+*.peak
+*.wfm
