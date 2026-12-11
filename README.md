@@ -41,3 +41,7 @@ python3 analysis/compare_plugin.py
 | `Source/PluginProcessor.*`, `Source/PluginEditor.*` | Plugin wrapper and UI |
 | `Tests/` | Host test and offline renderer |
 | `tools/`, `analysis/`, `test-signals/` | Measurement pack, Saturn analysis, Python reference model |
+
+## Versioning
+
+The version comes from one place: `project(... VERSION x.y.z)` in `CMakeLists.txt`. It shows up in the plugin UI, the bundle info and the host's plugin list. For a new release, bump it, commit, then tag `vx.y.z` and create a GitHub release with the zipped VST3 attached.

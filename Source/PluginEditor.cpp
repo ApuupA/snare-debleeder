@@ -188,6 +188,11 @@ void DebleederEditor::paint (juce::Graphics& g)
     g.setColour (ui::col::orange);
     g.drawText ("SCUMLIGHT STUDIO", Rectangle<float> (84, 46, (float) W - 90, 16), Justification::centredLeft);
 
+    // version, from the single VERSION in CMakeLists.txt
+    g.setFont (font (11.0f).withExtraKerningFactor (0.1f));
+    g.setColour (ui::col::cream.withAlpha (0.5f));
+    g.drawText ("v" JucePlugin_VersionString, Rectangle<float> (84, 46, (float) W - 98, 16), Justification::centredRight);
+
     g.setFont (font (14.0f, true).withExtraKerningFactor (0.4f));
     g.setColour (ui::col::cream.withAlpha (0.8f));
     g.drawText ("DEBLEED", Rectangle<float> (0, 92, (float) W, 20), Justification::centred);

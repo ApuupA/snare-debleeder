@@ -74,6 +74,6 @@ target_sources(HostTest PRIVATE Tests/HostTest.cpp Source/PluginProcessor.cpp So
 target_include_directories(HostTest PRIVATE Source)
 target_compile_definitions(HostTest PRIVATE
     JUCE_PLUGINHOST_VST3=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0
-    JucePlugin_Name="Snare Debleeder" JucePlugin_VersionString="1.0.0")
+    JucePlugin_Name="Snare Debleeder" JucePlugin_VersionString="${PROJECT_VERSION}")
 set_target_properties(HostTest PROPERTIES OSX_ARCHITECTURES arm64)
 target_link_libraries(HostTest PRIVATE DebleederAssets juce::juce_audio_utils juce::juce_recommended_config_flags)
